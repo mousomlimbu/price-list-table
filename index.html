@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store Stock Price List</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Store stock and party costing</p>
+      <h1>Price List Table</h1>
+    </div>
+    <div class="header-actions">
+      <a class="nav-btn" href="party.html">Open Party Budget</a>
+      <button id="backupBtn" class="ghost-btn" type="button">Backup Data</button>
+      <button id="importBtn" class="ghost-btn" type="button">Import Data</button>
+      <input id="importFile" type="file" accept="application/json" hidden>
+      <button id="exportBtn" class="ghost-btn" type="button">Export CSV</button>
+      <button id="resetDemoBtn" class="ghost-btn danger" type="button">Reset Demo</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel inventory-panel">
+      <div class="section-title">
+        <div>
+          <h2>Stock Price List</h2>
+          <p>Update rates, stock quantity, reorder level and category any time.</p>
+        </div>
+        <div class="stats">
+          <span><strong id="totalItems">0</strong> items</span>
+          <span><strong id="lowStockCount">0</strong> low stock</span>
+        </div>
+      </div>
+
+      <form id="itemForm" class="item-form">
+        <label>
+          Item
+          <input id="itemName" type="text" placeholder="Basmati rice" required>
+        </label>
+        <label>
+          Category
+          <select id="itemCategory" required>
+            <option>Groceries</option>
+            <option>Masala Items</option>
+            <option>Dairy Products</option>
+            <option>Non-Veg</option>
+            <option>Vegetables</option>
+            <option>Fruits</option>
+            <option>Oil & Ghee</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          Unit
+          <input id="itemUnit" type="text" placeholder="kg, litre, packet" required>
+        </label>
+        <label>
+          Rate
+          <input id="itemRate" type="number" min="0" step="0.01" placeholder="0" required>
+        </label>
+        <label>
+          Stock
+          <input id="itemStock" type="number" min="0" step="0.01" placeholder="0" required>
+        </label>
+        <label>
+          ROQ
+          <input id="itemRoq" type="number" min="0" step="0.01" placeholder="0" required>
+        </label>
+        <button id="saveItemBtn" type="submit">Add Item</button>
+      </form>
+
+      <div class="filters">
+        <label>
+          Search
+          <input id="searchInput" type="search" placeholder="Search item name">
+        </label>
+        <label>
+          Filter
+          <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option>Groceries</option>
+            <option>Masala Items</option>
+            <option>Dairy Products</option>
+            <option>Non-Veg</option>
+            <option>Vegetables</option>
+            <option>Fruits</option>
+            <option>Oil & Ghee</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Unit</th>
+              <th>Rate</th>
+              <th>Stock</th>
+              <th>ROQ</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="itemsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="panel budget-panel">
+      <div class="section-title compact">
+        <div>
+          <h2>Party Budget</h2>
+          <p>Create a separate party estimate with category-wise costing.</p>
+        </div>
+      </div>
+      <a class="nav-btn full center" href="party.html">Go To Party Budget Page</a>
+
+      <div class="roq-box">
+        <h3>Reorder Attention</h3>
+        <div id="roqList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

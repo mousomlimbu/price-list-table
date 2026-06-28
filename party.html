@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Party Budget</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Event costing and presentation</p>
+      <h1>Party Budget</h1>
+    </div>
+    <div class="header-actions">
+      <a class="nav-btn ghost" href="index.html">Back To Stock</a>
+      <button id="backupBtn" class="ghost-btn" type="button">Backup Data</button>
+      <button id="importBtn" class="ghost-btn" type="button">Import Data</button>
+      <input id="importFile" type="file" accept="application/json" hidden>
+      <button id="printBtn" class="ghost-btn" type="button">Print / Save PDF</button>
+      <button id="clearBudgetBtn" class="ghost-btn danger" type="button">Clear Budget</button>
+    </div>
+  </header>
+
+  <main class="party-layout">
+    <section class="panel budget-builder">
+      <div class="section-title">
+        <div>
+          <h2>Build Event Estimate</h2>
+          <p>Add every item used for the party. Category totals update automatically.</p>
+        </div>
+        <div class="stats">
+          <span><strong id="partyItemCount">0</strong> items</span>
+          <span><strong id="partyCategoryCount">0</strong> categories</span>
+        </div>
+      </div>
+
+      <form id="partyForm" class="party-entry-form">
+        <label>
+          Event name
+          <input id="eventName" type="text" placeholder="Wedding dinner, birthday lunch">
+        </label>
+        <label>
+          Guest name
+          <input id="guestName" type="text" placeholder="Customer or party name">
+        </label>
+        <label>
+          Event date
+          <input id="eventDate" type="date">
+        </label>
+        <label>
+          Event time
+          <input id="eventTime" type="time">
+        </label>
+        <label>
+          Search item
+          <input id="partyItemSearch" type="search" list="partyItemOptions" placeholder="Type item or category">
+          <datalist id="partyItemOptions"></datalist>
+        </label>
+        <label>
+          Quantity
+          <input id="partyQty" type="number" min="0" step="0.01" placeholder="0">
+        </label>
+        <button type="submit">Add Item</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item Used</th>
+              <th>Category</th>
+              <th>Qty</th>
+              <th>Rate</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="partyRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="summary-stack">
+      <section class="panel presentation-card">
+        <p class="eyebrow">Total estimate</p>
+        <h2 id="summaryEventName">Party Estimate</h2>
+        <p id="summaryGuestName" class="guest-name">Guest name not set</p>
+        <p id="summaryEventDateTime" class="event-datetime">Date and time not set</p>
+        <strong id="budgetTotal" class="grand-total">Rs. 0.00</strong>
+        <button id="saveEventBtn" class="full" type="button">Save Event Estimate</button>
+      </section>
+
+      <section class="panel">
+        <h2>Category Wise Costing</h2>
+        <div id="categorySummary" class="category-summary"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Saved Events</h2>
+        <div id="eventsList" class="budget-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="party.js"></script>
+</body>
+</html>
